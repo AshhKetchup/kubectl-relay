@@ -56,12 +56,14 @@ across them.`,
 // run is the entrypoint.
 //
 // TODO:
-//  1. parse TYPE/NAME and port mappings from args
-//  2. build rest config + clientset from o.configFlags
-//  3. discovery.Resolve -> Target
-//  4. open local listeners, start relay.Serve per mapping
-//  5. Target.Watch -> relay.Update
-//  6. wait for SIGINT/SIGTERM
+//  1. build rest config + clientset from o.configFlags
+//  2. discovery.Resolve -> Target
+//  3. open local listeners, start relay.Serve per mapping
+//  4. Target.Watch -> relay.Update
+//  5. wait for SIGINT/SIGTERM
 func (o *options) run(cmd *cobra.Command, args []string) error {
+	if _, _, err := parseArgs(args, o.selector); err != nil {
+		return err
+	}
 	return fmt.Errorf("not implemented yet")
 }
